@@ -1,0 +1,18 @@
+{
+  "name": "signalor-webflow-app",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "data-client",
+    "designer-extension"
+  ],
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./*\" dev",
+    "build": "pnpm --filter \"./*\" build",
+    "typecheck": "pnpm --filter \"./*\" typecheck"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

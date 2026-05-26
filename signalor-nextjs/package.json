@@ -1,0 +1,62 @@
+{
+  "name": "@signalor/nextjs",
+  "version": "0.1.0",
+  "description": "Signalor SDK for Next.js — auto-injects schema markup, serves llms.txt + sitemap, and reports deploys to Signalor for GEO scoring.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./middleware": {
+      "types": "./dist/middleware.d.ts",
+      "import": "./dist/middleware.js"
+    },
+    "./llms-txt": {
+      "types": "./dist/llms-txt.d.ts",
+      "import": "./dist/llms-txt.js"
+    },
+    "./sitemap": {
+      "types": "./dist/sitemap.d.ts",
+      "import": "./dist/sitemap.js"
+    }
+  },
+  "bin": {
+    "signalor-deploy": "./dist/bin/deploy.js"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "next": ">=14",
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18 || ^19",
+    "next": "^15 || ^16",
+    "react": "^18 || ^19",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "nextjs",
+    "geo",
+    "ai-search",
+    "schema",
+    "llms-txt",
+    "signalor"
+  ]
+}

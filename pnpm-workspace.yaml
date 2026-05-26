@@ -1,0 +1,6 @@
+packages:
+  - "signalor-nextjs"
+  - "signalor-cli"
+  - "webflow-app/data-client"
+  - "webflow-app/designer-extension"
+  - "framer-plugin"

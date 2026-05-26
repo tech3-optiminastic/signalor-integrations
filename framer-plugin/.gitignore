@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.framer/
+
+# env
+.env
+.env.local
+.env.*.local
+
+# logs
+*.log
+pnpm-debug.log*
+
+# editor
+.DS_Store
+.vscode/
+.idea/

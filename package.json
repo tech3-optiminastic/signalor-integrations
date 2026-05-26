@@ -1,0 +1,18 @@
+{
+  "name": "signalor-integrations",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Monorepo for Signalor third-party integrations: npm SDK, CLI, Webflow App, Framer Plugin.",
+  "scripts": {
+    "build": "pnpm -r --filter \"./signalor-nextjs\" --filter \"./signalor-cli\" run build",
+    "build:nextjs": "pnpm --filter @signalor/nextjs run build",
+    "build:cli": "pnpm --filter @signalor/cli run build",
+    "dev:webflow:designer": "pnpm --filter ./webflow-app/designer-extension run dev",
+    "dev:webflow:data": "pnpm --filter ./webflow-app/data-client run dev",
+    "dev:framer": "pnpm --filter ./framer-plugin run dev"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}

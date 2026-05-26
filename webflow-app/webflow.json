@@ -1,0 +1,23 @@
+{
+  "name": "Signalor",
+  "description": "AI search optimization for your Webflow site. See your GEO score, top issues, and recommended fixes — right inside the Designer.",
+  "homepage": "https://signalor.ai",
+  "type": "hybrid",
+  "scopes": [
+    "authorized_user:read",
+    "sites:read",
+    "sites:write",
+    "custom_code:read",
+    "custom_code:write"
+  ],
+  "redirectUris": [
+    "http://localhost:3001/api/auth/webflow/callback",
+    "https://webflow.signalor.ai/api/auth/webflow/callback"
+  ],
+  "designerExtension": {
+    "name": "Signalor GEO",
+    "url": "http://localhost:1337",
+    "iconUrl": "https://signalor.ai/icon.svg",
+    "size": "default"
+  }
+}
