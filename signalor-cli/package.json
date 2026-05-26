@@ -3,9 +3,15 @@
   "version": "0.1.0",
   "description": "Signalor CLI — scaffold @signalor/nextjs into your Next.js app in 30 seconds.",
   "license": "MIT",
+  "author": "Signalor (https://signalor.ai)",
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
-    "dist"
+    "dist",
+    "LICENSE",
+    "README.md"
   ],
   "bin": {
     "signalor": "./dist/cli.js"

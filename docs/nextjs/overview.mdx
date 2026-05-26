@@ -1,0 +1,56 @@
+---
+title: "@signalor/nextjs"
+description: "Four primitives that wire your Next.js app into Signalor's GEO pipeline."
+---
+
+The Signalor SDK for Next.js. Four building blocks:
+
+| Primitive | Where it goes | What it does |
+|---|---|---|
+| `signalorMiddleware()` | `src/proxy.ts` (16+) or `src/middleware.ts` (14/15) | Tags requests from AI crawlers with an `x-signalor-ai-crawler` header |
+| `<SignalorSchema />` | `<head>` in your root layout | Async RSC that fetches your org's JSON-LD and emits a `<script>` tag |
+| `GET` from `@signalor/nextjs/llms-txt` | `src/app/llms.txt/route.ts` | Serves your `/llms.txt` populated from the Signalor backend |
+| `default` from `@signalor/nextjs/sitemap` | `src/app/sitemap.ts` | Emits sitemap with absolute URLs from your org's base URL |
+
+Plus a deploy notifier:
+
+| Primitive | Where it goes | What it does |
+|---|---|---|
+| `signalor-deploy` | `package.json` `scripts.postbuild` | Reports the deploy to Signalor → triggers a fresh analysis |
+
+## Install
+
+```bash
+pnpm add @signalor/nextjs
+```
+
+Or use the CLI for hands-free scaffolding:
+
+```bash
+npx @signalor/cli init
+```
+
+## Configuration
+
+Every server-side primitive reads from env vars. Override per-call by passing `{ config: { … } }`.
+
+| Env var | Default | Purpose |
+|---|---|---|
+| `SIGNALOR_API_KEY` | _(required)_ | Bearer token, minted in the dashboard |
+| `SIGNALOR_API_BASE` | `https://api.signalor.ai` | Override for staging / on-prem |
+| `SIGNALOR_APP_BASE` | `https://signalor.ai` | Used for dashboard back-links |
+| `SIGNALOR_SITEMAP_ROUTES` | `/` | Comma-separated paths for the default sitemap |
+| `SIGNALOR_DEPLOY_URL` | _(auto-detect)_ | Public URL of this deploy (postbuild) |
+| `SIGNALOR_DEPLOY_COMMIT` | _(auto-detect)_ | Commit SHA (postbuild) |
+| `SIGNALOR_DEPLOY_ENV` | `production` | Environment label (postbuild) |
+| `SIGNALOR_DEPLOY_HOST` | `self-hosted` | Host label (postbuild) |
+
+Auto-detection inside the postbuild script works for **Vercel** (`VERCEL_*` env), **Netlify** (`NETLIFY`, `CONTEXT`, `URL`), and any host that sets `SIGNALOR_DEPLOY_*` explicitly.
+
+## Runtime guarantees
+
+- **Edge-safe middleware**: no Node-only APIs. Runs inside Vercel Edge / Cloudflare Workers.
+- **Fail-open everywhere**: every primitive returns a sane default if Signalor is unreachable. Your site never 5xx's because of us.
+- **Zero runtime deps**: only `next` and `react` as peer-deps. The SDK itself is ~3 KB gzipped.
+
+Browse: [middleware](/nextjs/middleware) · [schema](/nextjs/schema) · [llms-txt](/nextjs/llms-txt) · [sitemap](/nextjs/sitemap) · [deploy hook](/nextjs/deploy-hook) · [config](/nextjs/config).

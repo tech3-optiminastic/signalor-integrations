@@ -16,7 +16,7 @@ That's it. The CLI will:
 2. **Ask** for your Signalor API key (skippable — you can wire it later).
 3. **Install** `@signalor/nextjs` using whichever package manager you use (pnpm / yarn / npm / bun).
 4. **Scaffold** four files (never overwriting existing ones):
-   - `middleware.ts` or `src/middleware.ts` — AI-crawler detection
+   - `src/proxy.ts` on Next.js 16+ / `src/middleware.ts` on 14-15 — AI-crawler detection
    - `app/llms.txt/route.ts` — auto-generated llms.txt
    - `app/sitemap.ts` — Signalor sitemap helper
    - patches `package.json` `scripts.postbuild` to run `signalor-deploy`
@@ -25,7 +25,7 @@ That's it. The CLI will:
 
 ## What it won't do
 
-- **Overwrite existing files.** If you already have `middleware.ts`, `app/llms.txt/route.ts`, or `app/sitemap.ts`, the CLI leaves them alone and prints the snippet you should add manually.
+- **Overwrite existing files.** If you already have `proxy.ts`/`middleware.ts`, `app/llms.txt/route.ts`, or `app/sitemap.ts`, the CLI leaves them alone and prints the snippet you should add manually.
 - **Touch your git state.** No commits, no branches. Review the diff yourself.
 - **Run on non-Next.js apps.** It bails out if `next` isn't in `package.json`.
 

@@ -1,0 +1,79 @@
+---
+title: Introduction
+description: "Signalor is the Generative Engine Optimization platform — score, monitor, and improve how ChatGPT, Claude, Gemini, and Perplexity cite your brand."
+---
+
+## What is Signalor?
+
+Signalor is a SaaS that measures and improves your visibility on AI search engines. We score your site across six pillars — content, schema, E-E-A-T, technical, entity, and AI visibility — then ship the recommendations as one-click fixes.
+
+If "SEO is for Google rankings", **GEO is for AI citations**. Same idea, different surface, very different playbook.
+
+## What you can do with the platform
+
+<CardGroup cols={2}>
+  <Card title="Score your domain" icon="gauge" href="https://signalor.ai">
+    Free first scan. Six pillars, 0–100, with what to fix.
+  </Card>
+  <Card title="Wire it into Next.js" icon="code" href="/nextjs/overview">
+    `pnpm add @signalor/nextjs`. Schema, llms.txt, sitemap, deploy notify — four lines of code.
+  </Card>
+  <Card title="Subscribe to events" icon="webhook" href="/webhooks/overview">
+    Slack, CRM, your own pipelines. HMAC-signed, retried, idempotent.
+  </Card>
+  <Card title="Call the public API" icon="brackets-curly" href="/api/authentication">
+    Bearer-token auth. Same plan limits as the dashboard.
+  </Card>
+</CardGroup>
+
+## Pick your install path
+
+<Tabs>
+  <Tab title="Next.js">
+    ```bash
+    npx @signalor/cli init
+    ```
+    Scaffolds the SDK into an existing Next.js app. [Full guide →](/quickstart)
+  </Tab>
+  <Tab title="Shopify">
+    Install the [Signalor app from the Shopify App Store](https://apps.shopify.com/signalor). OAuth + Billing API handled for you.
+  </Tab>
+  <Tab title="WordPress">
+    Install the [Signalor plugin from WordPress.org](https://wordpress.org/plugins/signalor). Paste your API key in Settings → Signalor.
+  </Tab>
+  <Tab title="Webflow">
+    Hybrid app — installs from the Webflow App Store once submitted. Designer extension + OAuth data client. [Status →](/integrations/webflow)
+  </Tab>
+  <Tab title="Framer">
+    Install the [Signalor plugin from Framer Marketplace](https://www.framer.com/marketplace/) once published. Install-only confirmation; analysis happens in the Signalor dashboard.
+  </Tab>
+</Tabs>
+
+## Architecture in one diagram
+
+```
+                       ┌──────────────────┐
+                       │  Your Next.js    │
+                       │  (or Shopify,    │
+                       │  Wordpress, …)   │
+                       └────────┬─────────┘
+                                │ Bearer sk_live_…
+                                ▼
+                       ┌──────────────────┐
+                       │  api.signalor.ai │  ← public API + webhooks
+                       └────────┬─────────┘
+                                │
+                       ┌────────▼─────────┐
+                       │   Analyzer       │
+                       │   (6 pillars,    │
+                       │   3 engines,     │
+                       │   3 surfaces)    │
+                       └────────┬─────────┘
+                                │ analysis.completed
+                                ▼
+                       ┌──────────────────┐
+                       │  Your webhook    │  → Slack, CRM, …
+                       └──────────────────┘
+```
+
+Next: [Quickstart](/quickstart).

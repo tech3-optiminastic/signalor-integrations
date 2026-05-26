@@ -20,14 +20,29 @@ That's it. Now wire up whichever pieces you want.
 ## Middleware — AI-crawler detection (edge runtime)
 
 ```ts
-// middleware.ts
-export { signalorMiddleware as default } from "@signalor/nextjs/middleware";
+// On Next.js 16+: src/proxy.ts (the new name for middleware)
+// On Next.js 14/15: src/middleware.ts
+import { signalorMiddleware } from "@signalor/nextjs/middleware";
+
+export default signalorMiddleware();
+
 export const config = {
   matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };
 ```
 
-Stamps `x-signalor-ai-crawler: <bot-name>` on responses to known AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, Bytespider, etc.). Pass `onDetected` to record analytics, swap layouts, or short-circuit rendering.
+Stamps `x-signalor-ai-crawler: <bot-name>` on responses to known AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, Bytespider, etc.). Pass options to record analytics or swap behaviour:
+
+```ts
+export default signalorMiddleware({
+  onDetected: (info) => analytics.track("ai_crawler", info),
+  headerName: "x-ai-bot", // or `false` to disable
+});
+```
+
+> **Next.js 16 note:** the `middleware` file convention was renamed to `proxy`. The CLI auto-detects your version and writes the right filename. If you're hand-wiring on 16+, use `src/proxy.ts`.
+> 
+> The `import + export default signalorMiddleware()` form is intentional: `signalorMiddleware` is a *factory* that returns the actual handler. Re-export shortcuts like `export { signalorMiddleware as default }` confuse Next.js 16's static analyzer — use the explicit form above.
 
 ## Schema markup — `<SignalorSchema />`
 

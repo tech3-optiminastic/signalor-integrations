@@ -37,5 +37,8 @@ Thumbs.db
 # Test
 coverage/
 
+# Local smoke-test apps (created ad-hoc, not part of the repo)
+_smoke/
+
 # Framer plugin local certs (mkcert)
 *.pem

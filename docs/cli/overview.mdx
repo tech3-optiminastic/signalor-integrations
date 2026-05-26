@@ -1,0 +1,74 @@
+---
+title: "@signalor/cli"
+description: "Zero-config bootstrap for @signalor/nextjs."
+---
+
+The Signalor CLI scaffolds the SDK into an existing Next.js app. One command, no config files.
+
+## Install + run
+
+```bash
+npx @signalor/cli init
+```
+
+Or install globally:
+
+```bash
+pnpm add -g @signalor/cli
+signalor init
+```
+
+## What `init` does
+
+<Steps>
+  <Step title="Detects your project">
+    Reads `package.json`, finds the Next.js version + package manager (pnpm / yarn / npm / bun). Bails out if `next` isn't a dependency.
+  </Step>
+  <Step title="Asks for your API key">
+    Optional — you can paste `sk_live_…` now or skip and wire it later.
+  </Step>
+  <Step title="Installs @signalor/nextjs">
+    Uses the package manager it detected.
+  </Step>
+  <Step title="Writes the scaffold">
+    - `src/proxy.ts` on Next.js 16+ / `src/middleware.ts` on 14-15
+    - `app/llms.txt/route.ts`
+    - `app/sitemap.ts`
+    - patches `package.json` `scripts.postbuild` to run `signalor-deploy`
+    - patches `.env.local` with `SIGNALOR_API_KEY` (if you provided one)
+  </Step>
+  <Step title="Prints a summary">
+    Lists what it wrote, what it skipped (existing files are never overwritten), and the one manual step — adding `<SignalorSchema />` to your root layout.
+  </Step>
+</Steps>
+
+## What it won't do
+
+- **Overwrite existing files.** If you already have `proxy.ts`, `middleware.ts`, `app/llms.txt/route.ts`, or `app/sitemap.ts`, the CLI prints the snippet to add manually.
+- **Touch your git state.** No commits, no branches. Review the diff yourself.
+- **Run on non-Next.js apps.** Bails out if `next` isn't in `package.json`.
+
+## Subcommands
+
+| Command | What it does |
+|---|---|
+| `signalor init` | Bootstrap @signalor/nextjs in this project |
+| `signalor --help` | Show usage |
+| `signalor --version` | Print the installed version |
+
+## Env vars
+
+| Env var | Purpose |
+|---|---|
+| `SIGNALOR_API_KEY` | Pre-fill the "paste your API key" prompt |
+| `SIGNALOR_LOCAL_SDK_PATH` | _(advanced)_ Install the SDK from a local path via `file:` instead of npm. Used for testing the CLI against an unpublished SDK build. |
+
+## Compatibility
+
+- Node ≥ 20
+- Works with **pnpm**, **yarn**, **npm**, **bun**
+- Next.js **14, 15, 16**+ (writes `middleware.ts` on 14-15, `proxy.ts` on 16+)
+
+## Issues
+
+Open one at the [signalor-integrations repo](https://github.com/optiminastic/signalor-integrations) (URL pending — see [introduction](/introduction) for current contact channels).

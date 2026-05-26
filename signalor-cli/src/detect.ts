@@ -19,6 +19,8 @@ export interface ProjectInfo {
   pkgPath: string;
   packageManager: PackageManager;
   hasNext: boolean;
+  /** Major version of `next` parsed from the project's package.json. 0 if unparseable. */
+  nextMajor: number;
   /** True when src/app or app dir exists (Next.js App Router). */
   appDir: string | null;
   hasMiddleware: boolean;
@@ -34,13 +36,19 @@ export function detectProject(cwd: string): ProjectInfo {
     );
   }
   const pkg = JSON.parse(readFileSync(pkgPath, "utf8")) as PackageJson;
-  const hasNext = Boolean(pkg.dependencies?.next || pkg.devDependencies?.next);
+  const nextRange = pkg.dependencies?.next ?? pkg.devDependencies?.next ?? "";
+  const hasNext = Boolean(nextRange);
   if (!hasNext) {
     throw new ProjectDetectError(
       "This doesn't look like a Next.js app (no `next` in dependencies). " +
         "@signalor/nextjs is Next.js-specific — bail out and try `pnpm create next-app` first.",
     );
   }
+  // Parse the leading numeric major. Handles "16.2.6", "^16.0.0", "~15.1.0",
+  // "next@16.0.0-canary.4" style. Returns 0 if no digit found — we treat 0 as
+  // "assume modern" so we pick the proxy.ts path rather than the deprecated one.
+  const majorMatch = nextRange.match(/(\d+)/);
+  const nextMajor = majorMatch ? Number(majorMatch[1]) : 0;
 
   // Prefer src/app over app — most modern templates use src/.
   const appDir = ["src/app", "app"].map((p) => join(cwd, p)).find((p) => existsSync(p)) ?? null;
@@ -51,10 +59,16 @@ export function detectProject(cwd: string): ProjectInfo {
     pkgPath,
     packageManager: detectPackageManager(cwd),
     hasNext,
+    nextMajor,
     appDir,
-    hasMiddleware: ["middleware.ts", "src/middleware.ts", "middleware.js"].some((p) =>
-      existsSync(join(cwd, p)),
-    ),
+    hasMiddleware: [
+      "proxy.ts",
+      "src/proxy.ts",
+      "proxy.js",
+      "middleware.ts",
+      "src/middleware.ts",
+      "middleware.js",
+    ].some((p) => existsSync(join(cwd, p))),
     hasLlmsTxtRoute: appDir
       ? existsSync(join(appDir, "llms.txt", "route.ts")) ||
         existsSync(join(appDir, "llms.txt", "route.js"))

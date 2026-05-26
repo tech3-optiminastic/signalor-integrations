@@ -15,7 +15,18 @@ export interface FileReport {
   reason?: string;
 }
 
-const MIDDLEWARE_TS = `export { signalorMiddleware as default } from "@signalor/nextjs/middleware";
+// Why the explicit `import + export default signalorMiddleware()`:
+//   1. `signalorMiddleware` is a *factory* — calling it with options returns
+//      the actual (request) => Response handler. Exporting the factory
+//      directly makes Next.js invoke it with a NextRequest, which produces
+//      "TypeError: Expected an instance of Response to be returned".
+//   2. Next.js 16's proxy/middleware validator rejects
+//      `export { signalorMiddleware as default } from "…"` re-exports with
+//      "must export a function". The named-default form below is unambiguous
+//      to its analyzer and works on every version from 14+.
+const MIDDLEWARE_TS = `import { signalorMiddleware } from "@signalor/nextjs/middleware";
+
+export default signalorMiddleware();
 
 export const config = {
   matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
@@ -45,7 +56,12 @@ export function writeMiddleware(info: ProjectInfo): FileReport {
   // Honor the project's existing src/ vs root convention. If neither exists,
   // default to src/middleware.ts when src/app exists (matches Next's defaults).
   const useSrc = info.appDir === join(info.cwd, "src/app");
-  const target = useSrc ? "src/middleware.ts" : "middleware.ts";
+  // Next.js 16 deprecated `middleware.ts` in favour of `proxy.ts`. We pick
+  // proxy.ts on 16+ so brand-new installs aren't greeted with a deprecation
+  // warning. 14/15 stay on middleware.ts. nextMajor=0 means unparseable —
+  // assume modern and write proxy.ts.
+  const filename = info.nextMajor === 0 || info.nextMajor >= 16 ? "proxy.ts" : "middleware.ts";
+  const target = useSrc ? `src/${filename}` : filename;
   return writeIfMissing(join(info.cwd, target), MIDDLEWARE_TS);
 }
 

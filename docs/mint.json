@@ -1,0 +1,98 @@
+{
+  "$schema": "https://mintlify.com/schema.json",
+  "name": "Signalor",
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "favicon": "/favicon.svg",
+  "colors": {
+    "primary": "#FF5A1F",
+    "light": "#FF7A47",
+    "dark": "#CC4400",
+    "background": {
+      "dark": "#0B0B0F"
+    }
+  },
+  "topbarCtaButton": {
+    "name": "Dashboard",
+    "url": "https://signalor.ai/dashboard"
+  },
+  "topbarLinks": [
+    {
+      "name": "App",
+      "url": "https://signalor.ai"
+    }
+  ],
+  "anchors": [
+    {
+      "name": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/optiminastic/signalor-integrations"
+    },
+    {
+      "name": "Support",
+      "icon": "envelope",
+      "url": "mailto:support@signalor.ai"
+    }
+  ],
+  "navigation": [
+    {
+      "group": "Get Started",
+      "pages": [
+        "introduction",
+        "quickstart"
+      ]
+    },
+    {
+      "group": "Next.js SDK",
+      "pages": [
+        "nextjs/overview",
+        "nextjs/middleware",
+        "nextjs/schema",
+        "nextjs/llms-txt",
+        "nextjs/sitemap",
+        "nextjs/deploy-hook",
+        "nextjs/config"
+      ]
+    },
+    {
+      "group": "CLI",
+      "pages": [
+        "cli/overview"
+      ]
+    },
+    {
+      "group": "Webhooks",
+      "pages": [
+        "webhooks/overview",
+        "webhooks/events",
+        "webhooks/signature-verification"
+      ]
+    },
+    {
+      "group": "Public API",
+      "pages": [
+        "api/authentication",
+        "api/analyses",
+        "api/usage",
+        "api/errors",
+        "api/rate-limits"
+      ]
+    },
+    {
+      "group": "Other integrations",
+      "pages": [
+        "integrations/shopify",
+        "integrations/webflow",
+        "integrations/framer",
+        "integrations/wordpress"
+      ]
+    }
+  ],
+  "footerSocials": {
+    "x": "https://x.com/signalorai",
+    "github": "https://github.com/optiminastic",
+    "linkedin": "https://www.linkedin.com/company/signalor"
+  }
+}
