@@ -8,6 +8,15 @@
   "publishConfig": {
     "access": "public"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tech3-optiminastic/signalor-integrations.git",
+    "directory": "signalor-nextjs"
+  },
+  "homepage": "https://developers.signalor.ai/nextjs/overview",
+  "bugs": {
+    "url": "https://github.com/tech3-optiminastic/signalor-integrations/issues"
+  },
   "files": [
     "dist",
     "LICENSE",
